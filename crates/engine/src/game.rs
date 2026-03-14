@@ -61,7 +61,15 @@ impl Game {
                     self.state = GameState::Playing;
                 }
             }
-            _ => {}
+            // Other events (player input, level loading, etc.) are handled by
+            // higher-level game systems, not the core state machine.
+            GameEvent::PlayerMove { .. }
+            | GameEvent::PlayerJump
+            | GameEvent::PlayerAttack
+            | GameEvent::LevelLoaded { .. }
+            | GameEvent::EntityDamaged { .. }
+            | GameEvent::EntityDied { .. }
+            | GameEvent::WindowResized { .. } => {}
         });
         if should_quit {
             self.state = GameState::Exiting;

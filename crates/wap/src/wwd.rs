@@ -61,10 +61,12 @@ pub struct WwdRect {
     pub bottom: i32,
 }
 
+/// Describes collision/attribute properties for a single tile.
 #[derive(Debug, Clone)]
 pub struct WwdTileDescription {
     pub tile_type: u32,
-    pub unk0: u32,
+    /// Reserved field from the original WAP format (purpose unknown)
+    pub reserved: u32,
     pub width: u32,
     pub height: u32,
     pub inside_attrib: u32,
@@ -330,14 +332,14 @@ impl WwdLevel {
             };
             while c.position() + 32 <= stop {
                 let tile_type = read_u32(&mut c)?;
-                let unk0 = read_u32(&mut c)?;
+                let reserved = read_u32(&mut c)?;
                 let width = read_u32(&mut c)?;
                 let height = read_u32(&mut c)?;
                 let inside_attrib = read_u32(&mut c)?;
                 let outside_attrib = read_u32(&mut c)?;
                 let rect = read_rect(&mut c)?;
                 tile_descriptions.push(WwdTileDescription {
-                    tile_type, unk0, width, height, inside_attrib, outside_attrib, rect,
+                    tile_type, reserved, width, height, inside_attrib, outside_attrib, rect,
                 });
             }
         }

@@ -3,31 +3,39 @@ use std::io::{Cursor, Read};
 
 pub const ANI_SIGNATURE: u32 = 0x00000900;
 
+/// A single frame within an ANI animation.
+///
+/// Fields prefixed with `reserved_` are present in the binary format but
+/// their purpose has not been reverse-engineered from the original WAP source.
 #[derive(Debug, Clone)]
 pub struct AniAnimationFrame {
     pub triggered_event_flag: u16,
-    pub unk0: u16,
-    pub unk1: u16,
-    pub unk2: u16,
+    pub reserved_0: u16,
+    pub reserved_1: u16,
+    pub reserved_2: u16,
     pub image_file_id: u16,
     pub duration: u16,
-    pub unk3: u16,
-    pub unk4: u16,
-    pub unk5: u16,
-    pub unk6: u8,
-    pub unk7: u8,
+    pub reserved_3: u16,
+    pub reserved_4: u16,
+    pub reserved_5: u16,
+    pub reserved_6: u8,
+    pub reserved_7: u8,
     pub event_file_path: String,
 }
 
+/// Parsed ANI animation file.
+///
+/// Fields prefixed with `reserved_` are present in the binary format but
+/// their purpose has not been reverse-engineered from the original WAP source.
 #[derive(Debug)]
 pub struct WapAni {
     pub signature: u32,
-    pub unk0: u32,
-    pub unk1: u32,
+    pub reserved_0: u32,
+    pub reserved_1: u32,
     pub image_set_path: String,
-    pub unk2: u32,
-    pub unk3: u32,
-    pub unk4: u32,
+    pub reserved_2: u32,
+    pub reserved_3: u32,
+    pub reserved_4: u32,
     pub frames: Vec<AniAnimationFrame>,
 }
 
@@ -54,8 +62,8 @@ impl WapAni {
         let mut c = Cursor::new(data);
 
         let signature = read_u32(&mut c)?;
-        let unk0 = read_u32(&mut c)?;
-        let unk1 = read_u32(&mut c)?;
+        let reserved_0 = read_u32(&mut c)?;
+        let reserved_1 = read_u32(&mut c)?;
         let animation_frames_count = read_u32(&mut c)?;
         let image_set_path_length = read_u32(&mut c)?;
 
@@ -63,23 +71,23 @@ impl WapAni {
         c.read_exact(&mut path_buf).map_err(|_| WapError::UnexpectedEof)?;
         let image_set_path = String::from_utf8(path_buf).map_err(WapError::InvalidEncoding)?;
 
-        let unk2 = read_u32(&mut c)?;
-        let unk3 = read_u32(&mut c)?;
-        let unk4 = read_u32(&mut c)?;
+        let reserved_2 = read_u32(&mut c)?;
+        let reserved_3 = read_u32(&mut c)?;
+        let reserved_4 = read_u32(&mut c)?;
 
         let mut frames = Vec::with_capacity(animation_frames_count as usize);
         for _ in 0..animation_frames_count {
             let triggered_event_flag = read_u16(&mut c)?;
-            let frame_unk0 = read_u16(&mut c)?;
-            let frame_unk1 = read_u16(&mut c)?;
-            let frame_unk2 = read_u16(&mut c)?;
+            let frame_reserved_0 = read_u16(&mut c)?;
+            let frame_reserved_1 = read_u16(&mut c)?;
+            let frame_reserved_2 = read_u16(&mut c)?;
             let image_file_id = read_u16(&mut c)?;
             let duration = read_u16(&mut c)?;
-            let frame_unk3 = read_u16(&mut c)?;
-            let frame_unk4 = read_u16(&mut c)?;
-            let frame_unk5 = read_u16(&mut c)?;
-            let frame_unk6 = read_u8(&mut c)?;
-            let frame_unk7 = read_u8(&mut c)?;
+            let frame_reserved_3 = read_u16(&mut c)?;
+            let frame_reserved_4 = read_u16(&mut c)?;
+            let frame_reserved_5 = read_u16(&mut c)?;
+            let frame_reserved_6 = read_u8(&mut c)?;
+            let frame_reserved_7 = read_u8(&mut c)?;
             let path_len = read_u32(&mut c)?;
             let mut path_bytes = vec![0u8; path_len as usize];
             c.read_exact(&mut path_bytes).map_err(|_| WapError::UnexpectedEof)?;
@@ -87,21 +95,21 @@ impl WapAni {
 
             frames.push(AniAnimationFrame {
                 triggered_event_flag,
-                unk0: frame_unk0,
-                unk1: frame_unk1,
-                unk2: frame_unk2,
+                reserved_0: frame_reserved_0,
+                reserved_1: frame_reserved_1,
+                reserved_2: frame_reserved_2,
                 image_file_id,
                 duration,
-                unk3: frame_unk3,
-                unk4: frame_unk4,
-                unk5: frame_unk5,
-                unk6: frame_unk6,
-                unk7: frame_unk7,
+                reserved_3: frame_reserved_3,
+                reserved_4: frame_reserved_4,
+                reserved_5: frame_reserved_5,
+                reserved_6: frame_reserved_6,
+                reserved_7: frame_reserved_7,
                 event_file_path,
             });
         }
 
-        Ok(WapAni { signature, unk0, unk1, image_set_path, unk2, unk3, unk4, frames })
+        Ok(WapAni { signature, reserved_0, reserved_1, image_set_path, reserved_2, reserved_3, reserved_4, frames })
     }
 }
 

@@ -19,8 +19,9 @@ pub struct WapPid {
     pub height: u32,
     pub offset_x: i32,
     pub offset_y: i32,
-    pub unk0: u32,
-    pub unk1: u32,
+    /// Reserved fields from the PID binary header (purpose unknown)
+    pub reserved_0: u32,
+    pub reserved_1: u32,
     /// Decoded RGBA pixels in row-major order (width * height elements)
     pub pixels: Vec<ColorRgba>,
     /// Embedded palette, if WAP_PID_FLAG_EMBEDDED_PALETTE is set
@@ -56,8 +57,8 @@ impl WapPid {
         let height = read_u32(&mut c)?;
         let offset_x = read_i32(&mut c)?;
         let offset_y = read_i32(&mut c)?;
-        let unk0 = read_u32(&mut c)?;
-        let unk1 = read_u32(&mut c)?;
+        let reserved_0 = read_u32(&mut c)?;
+        let reserved_1 = read_u32(&mut c)?;
 
         // Read embedded palette if present
         let embedded_palette = if flags & WAP_PID_FLAG_EMBEDDED_PALETTE != 0 {
@@ -128,8 +129,8 @@ impl WapPid {
             height,
             offset_x,
             offset_y,
-            unk0,
-            unk1,
+            reserved_0,
+            reserved_1,
             pixels,
             embedded_palette,
         })

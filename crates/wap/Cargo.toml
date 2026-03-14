@@ -1,0 +1,10 @@
+[package]
+name = "wap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Parser for Captain Claw WAP file formats (REZ, WWD, ANI, PAL, PID)"
+
+[dependencies]
+thiserror.workspace = true

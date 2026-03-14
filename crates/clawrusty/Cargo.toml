@@ -1,0 +1,15 @@
+[package]
+name = "clawrusty"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "ClawRusty - Captain Claw reimplementation in Rust"
+
+[[bin]]
+name = "clawrusty"
+path = "src/main.rs"
+
+[dependencies]
+wap = { path = "../wap" }
+engine = { path = "../engine" }

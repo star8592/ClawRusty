@@ -62,10 +62,13 @@ pub struct WwdRect {
 }
 
 /// Describes collision/attribute properties for a single tile.
+///
+/// Fields named `reserved` are present in the binary format but
+/// their purpose has not been reverse-engineered from the original WAP source.
 #[derive(Debug, Clone)]
 pub struct WwdTileDescription {
     pub tile_type: u32,
-    /// Reserved field from the original WAP format (purpose unknown)
+    /// Reserved field — present in binary format, purpose unknown.
     pub reserved: u32,
     pub width: u32,
     pub height: u32,
